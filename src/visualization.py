@@ -64,15 +64,4 @@ def create_figures(data: pd.DataFrame, output_dir: str | Path) -> list[Path]:
     ax.tick_params(axis="x", rotation=18)
     ax.set(title="Final score spread and potential outliers by department", xlabel="Department", ylabel="Final score (0–100)")
     save(fig, "department_score_boxplots.png")
-
-    top_students = data.nlargest(12, "final_score").sort_values("final_score")
-    fig, ax = plt.subplots(figsize=(12, 6))
-    top_students.set_index("student_id")[["assignment_score", "exam_score", "final_score"]].plot(
-        kind="bar", ax=ax, width=.82, color=["#82b1d3", "#4d8fbd", "#1f5c85"]
-    )
-    ax.set(title="Assessment mark comparison for 12 highest-scoring students",
-           xlabel="Synthetic student ID", ylabel="Marks (0–100)")
-    ax.tick_params(axis="x", rotation=40)
-    ax.legend(title="Assessment")
-    save(fig, "student_marks_comparison.png")
     return paths
