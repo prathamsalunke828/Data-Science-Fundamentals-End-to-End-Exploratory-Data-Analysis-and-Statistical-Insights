@@ -3,6 +3,10 @@ import pandas as pd
 import pytest
 from src.data_generation import generate_student_data
 from src.data_cleaning import clean_student_data
+from src.data_exploration import explore_dataset
+from src.data_manipulation import (add_performance_band, department_average_scores,
+                                   filter_high_performers, select_student_fields,
+                                   sort_by_final_score)
 from src.statistical_analysis import describe_numeric, department_summary
 
 
@@ -44,3 +48,22 @@ def test_statistics_and_department_summary_are_well_formed():
     assert "final_score" in stats.index
     assert len(groups) == 5
     assert groups["students"].sum() == len(clean)
+
+
+def test_exploration_and_pandas_manipulations():
+    clean, _ = clean_student_data(generate_student_data(150, seed=88))
+    profile = explore_dataset(clean)
+    assert profile["shape"] == clean.shape
+    assert "final_score" in profile["numerical_columns"]
+    assert profile["duplicate_rows"] == 0
+    selected = select_student_fields(clean)
+    assert list(selected.columns) == ["student_id", "student_name", "department", "final_score"]
+    high = filter_high_performers(clean, 85)
+    assert (high["final_score"] >= 85).all()
+    ordered = sort_by_final_score(clean)
+    assert ordered["final_score"].is_monotonic_decreasing
+    bands = add_performance_band(clean)
+    assert "performance_band" in bands.columns
+    grouped = department_average_scores(clean)
+    assert len(grouped) == 5
+    assert "assignment_score" in grouped.columns and "exam_score" in grouped.columns

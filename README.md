@@ -1,141 +1,168 @@
-# Data Science Fundamentals: End-to-End Exploratory Data Analysis and Statistical Insights
+# Student Performance Analysis Using Python
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Data](https://img.shields.io/badge/data-synthetic-orange)](#dataset-description)
 
-A reproducible, end-to-end Python data-science portfolio project that explores student performance records, demonstrates practical cleaning and descriptive statistics, and produces interpretable visualizations. It is designed to be beginner-friendly while following professional habits: modular code, immutable raw input, reproducible generation, validation, documentation, and version control.
+A beginner-friendly but professionally structured portfolio project based on **Data Science Fundamentals — Solutions to the Given Objectives**. It addresses both assessment objectives: setting up a Python/Jupyter data-science environment and applying Pandas, statistics, Matplotlib, and Seaborn to a realistic student-performance dataset.
 
-> **Important:** This repository uses entirely synthetic data generated for demonstration. No real student information is included. The generated patterns are illustrative and must not be treated as evidence about real students or institutions.
+> **Synthetic data notice:** all 1,200 student records are artificial. No real student information is used. The dataset's patterns are partly built into its generator, so findings are for learning the workflow—not evidence about actual learners or institutions.
 
-## Project overview
+## Project objectives
 
-The project simulates a student performance analysis workflow from data collection through conclusions. A seeded generator creates 1,200 student records and deliberately injects a small number of missing values, duplicates, category inconsistencies, and invalid values. Cleaning is explicit and auditable; the original CSV remains untouched. Analysis then summarizes distributions, departments, and associations, and exports seven Matplotlib/Seaborn charts.
+### Objective 1 — Set up the data-science environment
 
-## Business problem
+Install Python 3, create and activate an isolated virtual environment, install Jupyter Notebook/JupyterLab and the required libraries, verify versions/imports, and run a notebook from beginning to end.
 
-An education analytics team may want to understand how assessment outcomes vary across student groups and how measured variables co-vary. This project demonstrates how an analyst can organize and validate tabular data, summarize it transparently, and communicate exploratory findings. Because this dataset is synthetic and scores are partly constructed from the input signals, it is a workflow demonstration—not a decision tool or causal study.
+### Objective 2 — Complete practical exercises
 
-## Objectives
+Create and inspect a dataset; select, filter, sort, group, derive and categorize values with Pandas; identify and handle missing values, duplicates and invalid data; calculate descriptive statistics and correlations; visualize patterns; and explain findings without claiming causation from correlation.
 
-- Practice Python fundamentals: variables, data types, operators, lists, dictionaries, functions, conditions, and loops.
-- Use NumPy and Pandas to create, inspect, transform, and summarize tabular data.
-- Distinguish numerical and categorical variables; identify and address missing, duplicate, inconsistent, and invalid records.
-- Calculate mean, median, mode, minimum, maximum, range, sample variance, standard deviation, and correlations.
-- Perform exploratory data analysis and produce clearly labeled Matplotlib/Seaborn charts.
-- Communicate the limits of descriptive and correlational analysis.
-- Apply reproducibility, documentation, modular design, testing, and Git-ready project organization.
+## Problem statement
+
+Demonstrate how a data analyst can explore a student-level dataset, prepare it for analysis, summarize results by department and assessment, and communicate patterns with clear visualizations. This is a learning example—not an operational student-monitoring system or a basis for educational decisions.
 
 ## Technologies
 
-Python 3.10+, Pandas, NumPy, Matplotlib, Seaborn, Python `statistics`, Jupyter Notebook, pytest, Git, and GitHub.
+Python 3.10+, Pandas, NumPy, Matplotlib, Seaborn, IPython, Jupyter Notebook/JupyterLab, Git, and GitHub. Tests use pytest.
 
 ## Dataset description
 
-`data/raw/student_performance_raw.csv` contains 1,203 rows because three exact duplicate records are intentionally appended. After exact duplicate removal, the clean dataset contains 1,200 unique synthetic student IDs and these 10 fields:
+The fixed-seed generator (`2025`) creates 1,200 synthetic student records and adds three exact duplicate rows to the raw CSV. A small selection of values are intentionally missing, inconsistent, or out of range to support cleaning exercises. Columns include synthetic student ID/name, department, age, gender, attendance, weekly study hours, assignment marks, exam marks, and final score.
 
-| Column | Type | Description |
-|---|---|---|
-| `student_id` | string | Synthetic identifier (not a real-world identity) |
-| `student_name` | string | Synthetic display label; use IDs in analysis |
-| `age` | integer | Simulated age, years |
-| `gender` | category | Simulated category |
-| `department` | category | Simulated academic department |
-| `attendance_pct` | numeric | Attendance percentage |
-| `assignment_score` | numeric | Assignment score on 0–100 scale |
-| `exam_score` | numeric | Exam score on 0–100 scale |
-| `final_score` | numeric | Composite simulated score on 0–100 scale |
-| `study_hours_per_week` | numeric | Simulated weekly study hours |
+- `data/raw/student_data.csv`: 1,203 raw rows (including 3 duplicates and intentionally injected quality issues); never overwritten by cleaning.
+- `data/processed/cleaned_student_data.csv`: cleaned 1,200-row dataset. Exact duplicates are removed, category text normalized, invalid numeric ranges treated as missing, numeric gaps imputed with department medians then global medians, and categorical gaps filled with the mode.
 
-The generator uses a fixed random seed (`2025`). It intentionally injects nulls, three duplicated rows, inconsistent category capitalization/spacing, and out-of-range values so the cleaning workflow can be demonstrated. Numeric nulls are imputed using department medians and then global medians; categorical nulls use the mode. The choices are intentionally simple and documented, not universally optimal. Run the generator to reproduce the same raw data.
+Imputation is a transparent teaching choice, not a universal recommendation. A real analysis should examine missingness assumptions and compare strategies.
 
-## Workflow
+## Workflow and practical Pandas exercises
 
-1. **Collect:** generate deterministic synthetic records and load them with Pandas.
-2. **Explore:** inspect first/last rows, shape, dtypes, descriptive statistics, and variable types.
-3. **Clean:** copy the input; remove exact duplicates; normalize category labels; convert invalid ranges to missing; impute missing measurements and categories; validate the result.
-4. **Analyze:** compute requested summary statistics, department summaries, score extremes, and Pearson correlations.
-5. **Visualize:** save a score histogram, department mean chart, attendance and study-hours scatter plots, gender comparison, correlation heatmap, and department box plots.
-6. **Communicate:** produce a markdown report with computed results, charts, and explicit limitations.
+1. **Load and explore:** display head/tail, shape, column names, data types, numerical/categorical fields, and descriptive statistics.
+2. **Manipulate:** choose a subset of fields; filter high scores; sort student marks; derive performance bands; group by department and calculate assessment averages.
+3. **Clean:** profile missing values and duplicates, retain the raw input unchanged, normalize category labels, handle invalid measurements and validate the clean result.
+4. **Analyze:** compute mean, median, mode, minimum, maximum, range, sample variance, sample standard deviation, and Pearson correlations.
+5. **Visualize:** create student marks comparison bars, a score histogram, attendance-vs-score and study-hours-vs-score scatter plots, department mean bars, gender comparison, department box plots, and a correlation heatmap.
+6. **Report:** export computed summaries, figures, quality information, and a written interpretation with synthetic-data and correlation caveats.
 
-## Repository structure
+### Key findings from the reproducible run
+
+The cleaned sample has **1,200 records**. Its average final score is **55.12** (median **54.65**; standard deviation **13.85**). Business has the highest department average final score (**57.06**, n=234). Attendance and final score have Pearson r=**0.34**; weekly study hours and final score r=**0.49**. These are synthetic sample associations deliberately supported by the data generator—not causal effects or real-world estimates. See [`reports/analysis_report.md`](reports/analysis_report.md) for the full computed results.
+
+## Visualizations
+
+Charts are exported to `outputs/visualizations/` as high-resolution PNGs.
+
+![Student mark comparison](outputs/visualizations/student_marks_comparison.png)
+
+![Final score distribution](outputs/visualizations/score_distribution.png)
+
+![Department average scores](outputs/visualizations/department_average_scores.png)
+
+![Attendance and final score](outputs/visualizations/attendance_vs_final_score.png)
+
+![Study hours and performance](outputs/visualizations/study_hours_vs_performance.png)
+
+![Correlation heatmap](outputs/visualizations/correlation_heatmap.png)
+
+## Project structure
 
 ```text
 student-performance-analysis/
 ├── data/
-│   ├── raw/student_performance_raw.csv
-│   └── processed/student_performance_clean.csv
+│   ├── raw/student_data.csv
+│   └── processed/cleaned_student_data.csv
 ├── notebooks/student_performance_analysis.ipynb
 ├── src/
 │   ├── data_generation.py
+│   ├── data_exploration.py
+│   ├── data_manipulation.py
 │   ├── data_cleaning.py
 │   ├── statistical_analysis.py
 │   ├── visualization.py
 │   └── run_analysis.py
-├── tests/test_pipeline.py
+├── outputs/visualizations/
 ├── reports/
-│   ├── figures/
-│   ├── analysis_summary.md
+│   ├── analysis_report.md
 │   ├── data_quality_summary.json
-│   ├── department_summary.csv
-│   └── descriptive_statistics.csv
+│   ├── descriptive_statistics.csv
+│   └── department_summary.csv
+├── tests/test_pipeline.py
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
 └── LICENSE
 ```
 
-## Installation
+## Installation and environment setup
 
-```bash
-git clone https://github.com/<your-username>/student-performance-analysis.git
-cd student-performance-analysis
-python -m venv .venv
-# macOS/Linux: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+1. Install a current stable Python 3 release from [python.org](https://www.python.org/downloads/). On Windows, select **Add Python to PATH** during installation. Verify in a terminal:
 
-## How to run
+   ```bash
+   # Windows: python --version (or py --version)
+   # macOS/Linux:
+   python3 --version
+   ```
 
-Run the complete pipeline from the repository root:
+2. Clone this repository and enter the project directory:
+
+   ```bash
+   git clone https://github.com/prathamsalunke828/Data-Science-Fundamentals-End-to-End-Exploratory-Data-Analysis-and-Statistical-Insights.git
+   cd Data-Science-Fundamentals-End-to-End-Exploratory-Data-Analysis-and-Statistical-Insights
+   ```
+
+3. Create and activate a virtual environment:
+
+   ```bash
+   # Windows PowerShell
+   py -m venv .venv
+   .venv\Scripts\Activate.ps1
+
+   # Windows Command Prompt instead
+   .venv\Scripts\activate.bat
+
+   # macOS/Linux
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+4. Install Jupyter and project libraries:
+
+   ```bash
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+   Dependencies include JupyterLab, classic Notebook, IPython, ipykernel, Pandas, NumPy, Matplotlib, Seaborn, and pytest.
+
+5. Verify Python and library imports/versions:
+
+   ```bash
+   python -c "import sys,pandas,numpy,matplotlib,seaborn,IPython; print('Python:',sys.version.split()[0]); print('Pandas:',pandas.__version__); print('NumPy:',numpy.__version__); print('Matplotlib:',matplotlib.__version__); print('Seaborn:',seaborn.__version__); print('IPython:',IPython.__version__); print('Imports successful')"
+   ```
+
+6. Start an interface and open the notebook:
+
+   ```bash
+   jupyter lab
+   # or
+   jupyter notebook
+   ```
+
+   In the browser, open `notebooks/student_performance_analysis.ipynb`, select the project `.venv` Python kernel if prompted, and run all cells from top to bottom. The notebook includes saved example outputs; rerunning it recreates the deterministic data and charts.
+
+## Run the pipeline and tests
+
+From the repository root (with the environment activated):
 
 ```bash
 python -m src.run_analysis
+pytest -q
 ```
 
-This deterministically regenerates raw data, writes cleaned data separately, creates figures and analysis tables, and refreshes `reports/analysis_summary.md`. The raw file is never overwritten by the cleaning function. To explore interactively, open `notebooks/student_performance_analysis.ipynb` in Jupyter Lab or Notebook. Run checks with `pytest -q`.
+The pipeline recreates raw/cleaned CSVs, analysis tables, report, and exported charts. All processing writes to a separate clean file; source data remains unchanged.
 
-## Key findings from the reproducible synthetic run
+## Interpretation, limitations, and future improvements
 
-The generated output reports a cleaned sample of 1,200 records. The observed highest department mean and the correlations for attendance and study time are computed from the run and can be reviewed in [`reports/analysis_summary.md`](reports/analysis_summary.md), [`reports/department_summary.csv`](reports/department_summary.csv), and [`reports/descriptive_statistics.csv`](reports/descriptive_statistics.csv). These figures describe only the synthetic dataset. The generator deliberately incorporates score relationships, so the correlations are expected by construction; they do not establish that attendance or study hours cause higher scores.
+The generated data are synthetic, cross-sectional, and based on assumed relationships. Their correlations are expected by construction. They cannot establish that attendance or study time causes higher achievement, nor can departmental sample means be generalized. The project does not model uncertainty or conduct hypothesis tests. Future work could use a suitable licensed dataset, document a representative sampling design and privacy protections, compare imputation approaches, add uncertainty intervals and robust statistics, investigate outliers with domain context, and validate any predictive models with leakage and fairness checks.
 
-## Visualizations
+## Version control and license
 
-All figures are generated from the cleaned dataset and embedded in the analysis report. Selected examples:
-
-![Final score distribution](reports/figures/score_distribution.png)
-
-![Average final score by department](reports/figures/department_average_scores.png)
-
-![Attendance and final score](reports/figures/attendance_vs_final_score.png)
-
-![Study hours and final score](reports/figures/study_hours_vs_performance.png)
-
-![Final score spread by department](reports/figures/department_score_boxplots.png)
-
-See `reports/figures/` for the gender comparison and correlation heatmap as well.
-
-## Limitations and future improvements
-
-- The data are synthetic, cross-sectional, and generated from assumed relationships; findings do not generalize to real student populations.
-- Median/mode imputation can distort distributions and relationships. A real analysis should compare defensible strategies and report sensitivity.
-- The project does not estimate uncertainty, conduct significance tests, or fit predictive models; descriptive differences are not tested effects.
-- Potential improvements include using an appropriately licensed public dataset, adding a data dictionary and formal schema checks, adding uncertainty intervals and robust statistics, stratifying analyses by course/semester, protecting privacy, and validating any model on held-out data with fairness and leakage checks.
-
-## Code quality and version control
-
-Functions are documented and modular; data generation uses a fixed seed; the cleaning API copies inputs and refuses source/destination overwrite; calculations are deterministic; and automated tests exercise quality and input invariants. For your own publication, replace the clone URL with your repository URL, inspect the generated artifacts, and commit changes with clear messages (for example, `feat: add reproducible student performance EDA`).
-
-## License
-
-Released under the MIT License; see [`LICENSE`](LICENSE).
+The repository is organized for Git and GitHub; use focused commits and review generated artifacts before publishing. Distributed under the MIT License; see [`LICENSE`](LICENSE).

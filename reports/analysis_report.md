@@ -13,6 +13,7 @@ The raw dataset has **1,203 rows**. Cleaning removed **3 exact duplicate rows**,
 - Pearson correlation of attendance with final score: **r = 0.34**.
 - Pearson correlation of weekly study hours with final score: **r = 0.49**. These are sample associations, not causal effects.
 - Synthetic top score: **100.0** (STU00652); lowest: **15.3** (STU00710).
+- Tukey IQR rule flags **9** final-score values as potential outliers; this statistical flag is not a reason to remove a record automatically.
 
 ## Department summary
 
@@ -30,10 +31,11 @@ The data-generating process intentionally builds relationships among study hours
 
 ## Figures
 
-![score distribution](figures/score_distribution.png)
-![department average scores](figures/department_average_scores.png)
-![attendance vs final score](figures/attendance_vs_final_score.png)
-![study hours vs performance](figures/study_hours_vs_performance.png)
-![gender performance comparison](figures/gender_performance_comparison.png)
-![correlation heatmap](figures/correlation_heatmap.png)
-![department score boxplots](figures/department_score_boxplots.png)
+![score distribution](../outputs/visualizations/score_distribution.png)
+![department average scores](../outputs/visualizations/department_average_scores.png)
+![attendance vs final score](../outputs/visualizations/attendance_vs_final_score.png)
+![study hours vs performance](../outputs/visualizations/study_hours_vs_performance.png)
+![gender performance comparison](../outputs/visualizations/gender_performance_comparison.png)
+![correlation heatmap](../outputs/visualizations/correlation_heatmap.png)
+![department score boxplots](../outputs/visualizations/department_score_boxplots.png)
+![student marks comparison](../outputs/visualizations/student_marks_comparison.png)
